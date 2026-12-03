@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shortlist research output",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "pattern": "^[0-9A-Z]{2,20}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "neutral",
+              "negative"
+            ]
+          },
+          "relevance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "impact_horizon": {
+            "type": "string"
+          },
+          "risk_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8
+          },
+          "summary": {
+            "type": "string"
+          },
+          "exclude_recommended": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "published_at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "url",
+                "published_at"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "symbol",
+          "name",
+          "event_type",
+          "sentiment",
+          "relevance",
+          "confidence",
+          "impact_horizon",
+          "risk_tags",
+          "summary",
+          "exclude_recommended",
+          "sources"
+        ]
+      }
+    }
+  },
+  "required": [
+    "items"
+  ]
+}
