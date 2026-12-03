@@ -1,0 +1,121 @@
+[
+  {
+    "kind": "monthly",
+    "period": "2026-04",
+    "released_on": "2026-05-08",
+    "source_url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "revenue_ntd_million": 410726,
+      "yoy_pct": 17.5
+    }
+  },
+  {
+    "kind": "monthly",
+    "period": "2026-05",
+    "released_on": "2026-06-10",
+    "source_url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "revenue_ntd_million": 416975,
+      "yoy_pct": 30.1
+    }
+  },
+  {
+    "kind": "monthly",
+    "period": "2026-06",
+    "released_on": "2026-07-13",
+    "source_url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "revenue_ntd_million": 442680,
+      "yoy_pct": 67.9
+    }
+  },
+  {
+    "kind": "monthly",
+    "period": "2026-07",
+    "released_on": "2026-08-10",
+    "source_url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "revenue_ntd_million": 467580,
+      "yoy_pct": 44.7
+    }
+  },
+  {
+    "kind": "monthly",
+    "period": "2026-08",
+    "released_on": "2026-09-10",
+    "source_url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "revenue_ntd_million": 514806,
+      "yoy_pct": 53.3
+    }
+  },
+  {
+    "kind": "monthly",
+    "period": "2026-09",
+    "released_on": "2026-10-08",
+    "source_url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "revenue_ntd_million": 511857,
+      "yoy_pct": 54.6
+    }
+  },
+  {
+    "kind": "monthly",
+    "period": "2026-10",
+    "released_on": "2026-11-10",
+    "source_url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "revenue_ntd_million": 586890,
+      "yoy_pct": 59.7
+    }
+  },
+  {
+    "kind": "quarterly",
+    "period": "2025-Q3",
+    "released_on": "2025-10-16",
+    "source_url": "https://investor.tsmc.com/english/quarterly-results/2025/q3",
+    "release_date_source_url": "https://pr.tsmc.com/chinese/news/3264",
+    "metrics": {
+      "gross_margin_pct": 59.5,
+      "next_margin_range": [
+        59,
+        61
+      ]
+    }
+  },
+  {
+    "kind": "quarterly",
+    "period": "2026-Q2",
+    "released_on": "2026-07-16",
+    "source_url": "https://investor.tsmc.com/english/quarterly-results/2026/q2",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "gross_margin_pct": 67.7,
+      "next_margin_range": [
+        65,
+        67
+      ]
+    }
+  },
+  {
+    "kind": "quarterly",
+    "period": "2026-Q3",
+    "released_on": "2026-10-15",
+    "source_url": "https://investor.tsmc.com/english/quarterly-results/2026/q3",
+    "release_date_source_url": "https://investor.tsmc.com/english/financial-calendar",
+    "metrics": {
+      "gross_margin_pct": 66.4,
+      "next_margin_range": [
+        65,
+        67
+      ]
+    }
+  }
+]

@@ -2770,6 +2770,17 @@ def shortlist_by_run(run_id: str, limit: int = 30) -> JSONResponse:
         return _safe_error_response()
 
 
+@app.get("/api/research/financial-outlook/2330")
+def financial_outlook_2330(as_of: str | None = None) -> JSONResponse:
+    from app.services.financial_outlook import as_of_time, outlook
+
+    try:
+        cutoff = as_of_time(as_of)
+    except (OverflowError, ValueError):
+        return JSONResponse({"status": "error", "message": "請填 YYYY-MM-DD 或含時區的 ISO 時間"}, status_code=422)
+    return JSONResponse({"status": "ok", "data": outlook(cutoff)})
+
+
 @app.get("/api/radar/latest")
 def latest_radar(count: int = 20) -> JSONResponse:
     try:

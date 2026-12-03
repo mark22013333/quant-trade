@@ -356,7 +356,18 @@
 		        </div>
 		      </section>
 
-		      <section class="radar-quality-panel" aria-label="每日雷達候選品質總覽">
+		      <section class="radar-quality-panel" aria-label="2330 三個月展望">
+          <div class="radar-quality-head">
+            <div><span class="decision-kicker">FINANCIAL OUTLOOK · 60 SESSIONS</span><h3>2330 三個月展望（研究）</h3></div>
+            <div class="radar-quality-actions">
+              <label>截至（台北時間當日 00:00） <input id="financial-outlook-as-of" type="date"></label>
+              <button class="ghost-btn" id="refresh-financial-outlook" type="button">查看展望</button>
+            </div>
+          </div>
+          <div id="financial-outlook-result" class="result" aria-live="polite">按「查看展望」讀取已保存的資料，不會送單。</div>
+        </section>
+
+        <section class="radar-quality-panel" aria-label="每日雷達候選品質總覽">
 	        <div class="radar-quality-head">
 	          <div>
 	            <span class="decision-kicker">SCREENER QUALITY</span>
@@ -2223,6 +2234,50 @@
     }
 
     window.fetch = withControlPanelToken;
+
+    async function refreshFinancialOutlook() {
+      const root = document.getElementById('financial-outlook-result');
+      const button = document.getElementById('refresh-financial-outlook');
+      const asOf = document.getElementById('financial-outlook-as-of').value;
+      button.disabled = true;
+      root.textContent = '讀取財報展望…';
+      try {
+        const response = await fetch('/api/research/financial-outlook/2330' + (asOf ? '?as_of=' + encodeURIComponent(asOf) : ''));
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const {data} = await response.json();
+        root.replaceChildren();
+        const line = (value) => {
+          const p = document.createElement('p');
+          p.textContent = value;
+          root.appendChild(p);
+        };
+        line('營運：' + data.operating_outlook + ' ｜ 股價：' + data.stock_outlook);
+        line(data.stock_reason);
+        line('資料截止：' + data.as_of + ' ｜ 月營收 ' + data.monthly.length + ' 筆 ｜ 季度公告 ' + data.quarterly.length + ' 筆');
+        [...data.reasons, ...data.caveats].forEach(line);
+        for (const [label, entries] of [['月營收', data.monthly], ['單季公告', data.quarterly], ['累計損益表', data.quarterly_ytd]]) {
+          const row = entries.at(-1);
+          if (!row) continue;
+          const url = new URL(row.source_url);
+          if (url.protocol !== 'https:' || !['investor.tsmc.com', 'openapi.twse.com.tw'].includes(url.hostname)) continue;
+          const p = document.createElement('p');
+          const a = document.createElement('a');
+          a.href = url.href;
+          a.textContent = label + ' ' + row.period;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          p.append(a, ' ｜可用自 ' + row.available_at + (row.availability_basis === 'first_observed' ? '（首次擷取）' : '（公告翌日）'));
+          root.appendChild(p);
+        }
+      } catch (error) {
+        root.textContent = '無法讀取財報展望：' + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.getElementById('refresh-financial-outlook').addEventListener('click', refreshFinancialOutlook);
+
 
     function updateControlPanelTokenUi() {
       const input = document.getElementById('control-panel-token');
